@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Konfirmasi Usia</title>
+<style>
+:root{--bg:#050914;--panel:#0b1428;--mint:#8ecbff;--cream:#f2f7ff;--muted:#c5d5ea}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px 16px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 25%,#142d55,#080f20 55%,#030711);color:var(--muted);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{width:min(100%,1000px);min-height:calc(100vh - 48px);padding:24px 40px 28px;border:1px solid #5ba8ff55;border-radius:38px;background:linear-gradient(145deg,#101f3beb,#070d1bea);box-shadow:0 25px 80px #0005;display:flex;align-items:center;flex-direction:column}
+.kicker{font-size:13px;letter-spacing:.3em;font-weight:800;margin:0 0 14px;text-align:center;color:#c4dcff}.kicker:before,.kicker:after{content:"";display:inline-block;width:42px;height:1px;background:#65adff;margin:0 14px;vertical-align:middle}
+.emblem{height:275px;width:270px;display:grid;place-items:center;position:relative}.ring{position:absolute;width:245px;height:245px;border:1px solid #65adff44;border-radius:50%}.ring:after{content:"";position:absolute;inset:22px;border:1px dashed #65adff44;border-radius:50%}
+.shield{width:178px;height:210px;clip-path:polygon(50% 0,100% 28%,88% 82%,50% 100%,12% 82%,0 28%);background:linear-gradient(145deg,#b7dcff,#2764a8 65%,#102447);display:grid;place-items:center;filter:drop-shadow(0 12px 20px #0008)}
+.age{font-size:76px;font-weight:900;letter-spacing:-.07em;color:var(--cream);text-shadow:0 4px 8px #071b3d}
+.tri{position:absolute;width:0;height:0;border-top:45px solid transparent;border-bottom:45px solid transparent;border-left:75px solid #6db6ff20;left:8px;top:35px;transform:rotate(8deg)}.tri.t2{left:auto;right:-2px;top:88px;transform:rotate(188deg)}.tri.t3{left:auto;right:25px;top:190px}
+.micro{font-size:13px;letter-spacing:.28em;font-weight:900;margin:0 0 18px;color:#c8d9d0}.rule{height:1px;width:82px;background:linear-gradient(90deg,transparent,#82c5ff,transparent);margin:3px 0 28px}
+h1{font-size:clamp(38px,6vw,58px);line-height:1.05;letter-spacing:-.055em;text-align:center;color:var(--cream);margin:0;font-weight:900}h1 span{display:block;color:var(--mint)}
+.intro{font-size:18px;line-height:1.8;text-align:center;max-width:680px;margin:24px auto 28px}
+.notice{width:min(100%,706px);border:1px solid #65adff44;border-radius:17px;background:#6eb7ff0d;padding:17px 20px;display:flex;gap:14px;align-items:flex-start;line-height:1.65;color:#d3e0d8}.alert{width:27px;height:27px;flex:none;border-radius:50%;background:#9bcfff;color:#071a35;font-weight:900;display:grid;place-items:center}
+.links{display:flex;gap:34px;margin:26px 0 30px;flex-wrap:wrap;justify-content:center}.links a{color:var(--cream);text-decoration:none;border-bottom:1px solid #9bcfff99;padding-bottom:5px}
+.actions{width:min(100%,666px);display:grid;gap:13px}button{font:inherit;cursor:pointer;border-radius:17px;padding:20px 18px;font-size:18px;font-weight:850}.yes{border:1px solid #a8d7ff;color:#06152c;background:linear-gradient(100deg,#c5e5ff,#3989df)}.no{border:1px solid #6baeff99;color:#e5f1ff;background:#050b18}
+#msg{display:none;width:min(100%,666px);margin-top:16px;padding:14px 18px;border-radius:12px;background:#5aa8ff18;border:1px solid #65adff55;text-align:center;line-height:1.5}
+footer{width:min(100%,666px);border-top:1px solid #65adff33;margin-top:32px;padding-top:22px;display:flex;justify-content:space-between;gap:16px;font-size:13px;color:#aebfda}footer strong{color:#a9d5ff}
+@media(max-width:600px){main{padding:20px 18px;border-radius:26px;min-height:calc(100vh - 32px)}.kicker{font-size:10px;letter-spacing:.16em}.kicker:before,.kicker:after{width:16px;margin:0 6px}.emblem{transform:scale(.82);height:230px}.intro{font-size:16px}.notice{font-size:14px;padding:14px}button{font-size:16px;padding:18px 12px}footer{font-size:11px}}
+</style></head>
+<body><main>
+<p class="kicker">SECURE ACCESS · AGE VERIFICATION</p>
+<div class="emblem" aria-hidden="true"><div class="ring"></div><div class="tri"></div><div class="tri t2"></div><div class="tri t3"></div><div class="shield"><span class="age">18+</span></div></div>
+<p class="micro">A MOMENT BEFORE YOU ENTER</p><div class="rule"></div>
+<h1>Konfirmasi <span>Usia Anda</span></h1>
+<p class="intro">Halaman tujuan ini hanya diperuntukkan bagi pengunjung berusia 18 tahun ke atas. Silakan pastikan usia Anda sebelum melanjutkan.</p>
+<div class="notice"><span class="alert">!</span><span>Dengan memilih tombol konfirmasi, Anda menyatakan bahwa usia Anda telah mencapai 18 tahun atau lebih.</span></div>
+<nav class="links"><a href="#" onclick="info('Syarat & Ketentuan');return false">Syarat &amp; Ketentuan</a><a href="#" onclick="info('Kebijakan Privasi');return false">Kebijakan Privasi</a></nav>
+<div class="actions"><button type="button" class="yes" onclick="confirmAge()">Ya, saya berusia 18 tahun ke atas&nbsp; →</button><button type="button" class="no" onclick="denyAge()">Tidak, saya belum berusia 18 tahun</button></div>
+<div id="msg" role="status"></div>
+<footer><span>© 2026 · Verifikasi akses</span><strong>KHUSUS PENGUNJUNG 18+</strong></footer>
+</main><script>
+function showMessage(text) {
+  const box = document.getElementById('msg');
+  box.textContent = text;
+  box.style.display = 'block';
+}
+function info(title) {
+  showMessage(title + ': halaman informasi ini perlu diisi oleh pengelola website.');
+}
+function confirmAge() {
+  sessionStorage.setItem('age_confirmed', 'yes');
+  window.location.href = 'https://eagel.joker11alternatif.com/';
+}
+function denyAge() {
+  sessionStorage.removeItem('age_confirmed');
+  showMessage('Akses tidak dapat dilanjutkan bagi pengunjung yang berusia di bawah 18 tahun.');
+}
+</script>
+</body>
+</html>
